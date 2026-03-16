@@ -32,6 +32,9 @@ class STTextViewSystemInterface: TextSystemInterface {
         }
 
         for attr in attrs {
+            guard (attr.value as AnyObject?) != nil else {
+                continue
+            }
             if attr.key == .foregroundColor {
                 textView.textLayoutManager.addRenderingAttribute(.foregroundColor, value: attr.value, for: textRange)
             } else {
